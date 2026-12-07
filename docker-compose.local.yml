@@ -1,8 +1,10 @@
-# المرحلة 1: تشغيل Odoo محليًا بالصورة الرسمية + موديولنا مركّب من المجلد
-# docker compose -f docker-compose.local.yml up
+# بيبني الـ image من مجلدك ويشغلها مع قاعدة بيانات
+# docker compose -f docker-compose.local.yml up --build
 services:
   odoo:
-    image: odoo:20.0            # الصورة الرسمية كما هي — لا Dockerfile بعد
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
     container_name: odoo-local
     ports:
       - "8069:8069"
@@ -14,7 +16,8 @@ services:
       - db
     volumes:
       - odoo_data:/var/lib/odoo
-      - ./odoo_addons:/mnt/extra-addons   # موديولاتنا تُركّب حيًّا
+      # تعديل الموديول بيبان من غير build جديد
+      - ./odoo_addons:/opt/odoo_addons
 
   db:
     image: postgres:16
